@@ -1,0 +1,160 @@
+---
+title: Icons
+description: Use built-in icon sets, Roblox asset IDs, or register your own icons in WindUI.
+---
+
+WindUI ships with several icon sets and a flexible icon string format so you can reference icons inline anywhere an `Icon` property is accepted.
+
+## Built-in icon sets
+
+| Set | String prefix | Notes |
+|---|---|---|
+| **Lucide** | *(none — default)* | Default set. Use plain icon names. |
+| **Solar** | `solar:` | Append the style suffix (e.g. `-bold`, `-bold-duotone`). |
+| **SF Symbols** | `sfsymbols:` | Use camelCase SF Symbol names. |
+| **Craft Icons** | `craft:` | Use the craft icon name. |
+| **Geist Icons** | `geist:` | Use the geist icon name. |
+
+The default set is Lucide. You can change the global default with:
+
+```lua
+WindUI.Creator.Icons.SetIconsType("solar")
+```
+
+## Icon string format
+
+<CardGroup cols={2}>
+  <Card title="Default set (Lucide)" icon="image">
+    Pass the icon name as a plain string.
+
+    ```lua
+    Icon = "bird"
+    Icon = "house"
+    Icon = "trash"
+    ```
+  </Card>
+  <Card title="Solar icons" icon="image">
+    Prefix with `solar:` and include the style suffix.
+
+    ```lua
+    Icon = "solar:bell-bold"
+    Icon = "solar:folder-2-bold-duotone"
+    Icon = "solar:info-square-bold"
+    ```
+  </Card>
+  <Card title="SF Symbols" icon="image">
+    Prefix with `sfsymbols:` followed by the camelCase symbol name.
+
+    ```lua
+    Icon = "sfsymbols:sunMinFill"
+    Icon = "sfsymbols:sunMaxFill"
+    ```
+  </Card>
+  <Card title="Roblox asset ID" icon="image">
+    Pass a full `rbxassetid://` string. The image is rendered at its native size with no spritesheet offset.
+
+    ```lua
+    Icon = "rbxassetid://123456789"
+    ```
+  </Card>
+</CardGroup>
+
+## Using icons in elements
+
+Icons are accepted wherever an `Icon` property exists.
+
+```lua
+-- Tab icon
+local MyTab = Window:Tab({
+    Title = "Overview",
+    Icon = "solar:home-2-bold",
+    IconColor = Color3.fromHex("#83889E"),
+    IconShape = "Square",
+})
+
+-- Button icon
+MyTab:Button({
+    Title = "Notify",
+    Icon = "solar:bell-bold",
+    Callback = function() end,
+})
+
+-- Notification icon
+WindUI:Notify({
+    Title = "Hello",
+    Content = "Welcome!",
+    Icon = "solar:bell-bold",
+    Duration = 5,
+})
+
+-- Window tag icon
+Window:Tag({
+    Title = "v1.0",
+    Icon = "github",
+    Color = Color3.fromHex("#1c1c1c"),
+    Border = true,
+})
+
+-- Slider range icons
+MyTab:Slider({
+    Step = 1,
+    Value = { Min = 0, Max = 100, Default = 50 },
+    Icons = {
+        From = "sfsymbols:sunMinFill",
+        To   = "sfsymbols:sunMaxFill",
+    },
+    Callback = function(value) end,
+})
+```
+
+## Adding custom icons
+
+Use `WindUI.Creator.AddIcons(setName, iconTable)` to register your own asset IDs into an icon set. You can extend an existing set (like `"solar"`) or define a completely new one.
+
+Each key in `iconTable` is the icon name used in the `Icon` string. The value is a `rbxassetid://` string (or a plain number, which is converted automatically).
+
+```lua
+WindUI.Creator.AddIcons("solar", {
+    ["CheckSquareBold"]                    = "rbxassetid://132438947521974",
+    ["CursorSquareBold"]                   = "rbxassetid://120306472146156",
+    ["FileTextBold"]                       = "rbxassetid://89294979831077",
+    ["FolderWithFilesBold"]                = "rbxassetid://74631950400584",
+    ["HamburgerMenuBold"]                  = "rbxassetid://134384554225463",
+    ["Home2Bold"]                          = "rbxassetid://92190299966310",
+    ["InfoSquareBold"]                     = "rbxassetid://119096461016615",
+    ["PasswordMinimalisticInputBold"]      = "rbxassetid://109919668957167",
+    ["SolarSquareTransferHorizontalBold"]  = "rbxassetid://125444491429160",
+})
+```
+
+After registering, reference them with the normal `solar:` prefix:
+
+```lua
+Icon = "solar:CheckSquareBold"
+```
+
+<Note>
+  `AddIcons` can also accept a spritesheet table with `Image`, `ImageRectSize`, and `ImageRectPosition` fields if you want to use a spritesheet rather than individual asset IDs.
+
+  ```lua
+  WindUI.Creator.AddIcons("mySet", {
+      ["myIcon"] = {
+          Image = "rbxassetid://000000000",
+          ImageRectSize = Vector2.new(64, 64),
+          ImageRectPosition = Vector2.new(0, 0),
+      },
+  })
+  ```
+</Note>
+
+## Removing an icon
+
+Leaving an `Icon` property as an empty string `""` hides the icon entirely without producing an error.
+
+```lua
+MyTab:Button({
+    Title = "No Icon Button",
+    Icon = "",
+    Callback = function() end,
+})
+```

@@ -1,0 +1,109 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "WindUI",
+  "projectDescription": "WindUI is an open-source Luau UI library for Roblox script hubs, providing a modern, themeable interface toolkit with windows, tabs, and interactive elements.",
+  "theme": "willow",
+  "primaryColor": "#0091FF",
+  "lightColor": "#e6f3ff",
+  "darkColor": "#101010",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "installation", "quickstart"]
+          },
+          {
+            "group": "Configuration",
+            "pages": ["configuration/window", "configuration/themes", "configuration/key-system"]
+          }
+        ]
+      },
+      {
+        "tab": "Components",
+        "groups": [
+          {
+            "group": "Layout",
+            "pages": ["components/window", "components/tab", "components/section", "components/group"]
+          },
+          {
+            "group": "UI Elements",
+            "pages": [
+              "components/button",
+              "components/toggle",
+              "components/slider",
+              "components/input",
+              "components/dropdown",
+              "components/colorpicker",
+              "components/keybind"
+            ]
+          },
+          {
+            "group": "Overlays & Extras",
+            "pages": ["components/notification", "components/dialog", "components/popup", "components/tooltip"]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Advanced Usage",
+            "pages": ["guides/config-saving", "guides/localization", "guides/icons", "guides/acrylic"]
+          },
+          {
+            "group": "Reference",
+            "pages": ["guides/themes-reference", "guides/changelog"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Fully themeable with 10+ built-in themes (Dark, Light, Rose, Plant, Indigo, Sky, Violet, Amber, etc.)",
+    "Rich UI element library: Toggle, Button, Slider, Dropdown, Input, Colorpicker, Keybind",
+    "Window management with topbar, sidebar navigation, tabs, and sections",
+    "Config/save system for persisting element states via file flags",
+    "Key system for gating access behind license keys or API validation",
+    "Notification and Dialog/Popup overlay system",
+    "Localization support for multi-language interfaces",
+    "Acrylic/blur background effect support",
+    "Gradient-based theming and background image/video support",
+    "Mobile-friendly with OpenButton and auto-scaling"
+  ],
+  "publicApiSurface": [
+    "WindUI:CreateWindow(Config)",
+    "WindUI:Notify(Config)",
+    "WindUI:SetTheme(Value)",
+    "WindUI:AddTheme(LTheme)",
+    "WindUI:GetThemes()",
+    "WindUI:GetCurrentTheme()",
+    "WindUI:Localization(LocalizationConfig)",
+    "WindUI:SetLanguage(Value)",
+    "WindUI:ToggleAcrylic(Value)",
+    "WindUI:Gradient(stops, props)",
+    "WindUI:Popup(PopupConfig)",
+    "WindUI:SetFont(FontId)",
+    "Window:Tab(TabConfig)",
+    "Window:Section(SectionConfig)",
+    "Window:Dialog(DialogConfig)",
+    "Window:Open() / Window:Close() / Window:Toggle() / Window:Destroy()",
+    "Window:SetTheme(Value)",
+    "Window:SetTitle(text) / Window:SetAuthor(text)",
+    "Window:SetUIScale(v)",
+    "Window:SetToggleKey(keycode)",
+    "Tab:Button(Config)",
+    "Tab:Toggle(Config)",
+    "Tab:Slider(Config)",
+    "Tab:Input(Config)",
+    "Tab:Dropdown(Config)",
+    "Tab:Colorpicker(Config)",
+    "Tab:Keybind(Config)",
+    "Tab:Group(Config)",
+    "Tab:Space(Config)",
+    "Tab:Paragraph(Config)",
+    "Tab:Image(Config)"
+  ]
+}

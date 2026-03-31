@@ -1,0 +1,147 @@
+---
+title: 'Notification'
+description: 'Display toast-style notifications that slide in from the edge of the screen.'
+icon: 'bell'
+---
+
+Notifications appear at the edge of the screen and automatically dismiss after a configurable duration. You create them by calling `WindUI:Notify(Config)`.
+
+## Basic usage
+
+```lua
+WindUI:Notify({
+  Title = "Hello",
+  Content = "Welcome to WindUI!",
+})
+```
+
+## Parameters
+
+<ParamField body="Title" type="string" default='"Notification"'>
+  The heading text displayed in the notification.
+</ParamField>
+
+<ParamField body="Content" type="string">
+  Body text shown below the title. Supports RichText markup.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Icon name (e.g. `"solar:bell-bold"`) or `rbxassetid://` URL displayed on the left side.
+</ParamField>
+
+<ParamField body="IconThemed" type="boolean">
+  When `true`, the icon tint follows the current theme's text color.
+</ParamField>
+
+<ParamField body="Background" type="string">
+  An image URL (`rbxassetid://`) used as the notification background.
+</ParamField>
+
+<ParamField body="BackgroundImageTransparency" type="number">
+  Transparency of the background image. `0` is fully opaque, `1` is invisible.
+</ParamField>
+
+<ParamField body="Duration" type="number" default="5">
+  Seconds before the notification auto-dismisses. A progress bar tracks the remaining time.
+</ParamField>
+
+<ParamField body="CanClose" type="boolean" default="true">
+  When `true`, an **×** button is rendered so the user can dismiss the notification early.
+  Set to `false` to hide the close button.
+</ParamField>
+
+<ParamField body="Buttons" type="table">
+  An array of button config tables rendered at the bottom of the notification. Each button supports the same `Title`, `Icon`, `Variant`, and `Callback` fields as dialog buttons.
+</ParamField>
+
+## Examples
+
+<AccordionGroup>
+
+<Accordion title="Basic notification">
+
+```lua
+WindUI:Notify({
+  Title = "Export complete",
+  Content = "Your config has been saved to the clipboard.",
+})
+```
+
+</Accordion>
+
+<Accordion title="With icon and custom duration">
+
+```lua
+WindUI:Notify({
+  Title = "Hello",
+  Content = "Welcome to the WindUI Example!",
+  Icon = "solar:bell-bold",
+  Duration = 5,
+})
+```
+
+</Accordion>
+
+<Accordion title="Without a close button">
+
+```lua
+WindUI:Notify({
+  Title = "Hello",
+  Content = "Welcome to the WindUI Example!",
+  Icon = "solar:bell-bold",
+  Duration = 5,
+  CanClose = false,
+})
+```
+
+</Accordion>
+
+<Accordion title="Triggered from a button callback">
+
+```lua
+ButtonTab:Button({
+  Title = "Notify Button",
+  Callback = function()
+    WindUI:Notify({
+      Title = "Hello",
+      Content = "Welcome to the WindUI Example!",
+      Icon = "solar:bell-bold",
+      Duration = 5,
+      CanClose = false,
+    })
+  end,
+})
+```
+
+</Accordion>
+
+</AccordionGroup>
+
+## Mobile offset
+
+On mobile, the open button sits at the bottom of the screen. Call `WindUI:SetNotificationLower(true)` to shift the notification stack upward so it does not overlap the button.
+
+```lua
+WindUI:SetNotificationLower(true)
+```
+
+Call `WindUI:SetNotificationLower(false)` to reset to the default position.
+
+<Note>
+  `SetNotificationLower` affects the entire notification holder, not individual notifications. Call it once after creating your window.
+</Note>
+
+## Return value
+
+`WindUI:Notify()` returns the notification object. You can dismiss it programmatically by calling `:Close()`.
+
+```lua
+local n = WindUI:Notify({
+  Title = "Processing…",
+  CanClose = false,
+  Duration = 60,
+})
+
+task.wait(3)
+n:Close()
+```

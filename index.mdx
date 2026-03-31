@@ -1,97 +1,89 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "WindUI — Roblox UI Library"
+description: "An open-source, modern UI library for Roblox script hubs. Build beautiful, themeable interfaces with windows, tabs, and rich interactive elements."
 ---
 
-## Setting up
+WindUI is a Luau UI library built for Roblox script hubs. It gives you a fully-featured window system, 10+ built-in themes, and a comprehensive set of interactive elements — all designed to work with the Roblox exploit environment.
 
-Get your documentation site up and running in minutes.
+<Warning>
+  WindUI is currently in **Beta**. Bugs and unstable features may occur. Report issues on [GitHub](https://github.com/Footagesus/WindUI/issues) or join the [Discord server](https://discord.gg/ftgs-development-hub-1300692552005189632).
+</Warning>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+## Get started
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Load WindUI into your script hub in seconds with a single `loadstring` call.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Build your first window with tabs and UI elements in minutes.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Components" icon="puzzle-piece" href="/components/window">
+    Explore every component — windows, tabs, buttons, sliders, dropdowns, and more.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Themes" icon="palette" href="/guides/themes-reference">
+    Browse all 10+ built-in themes and learn how to create your own.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Key features
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="10+ built-in themes" icon="swatchbook">
+    Dark, Light, Rose, Plant, Indigo, Sky, Violet, Amber, and more — all swappable at runtime.
+  </Card>
+  <Card title="Rich UI elements" icon="sliders">
+    Toggle, Button, Slider, Dropdown, Input, Colorpicker, Keybind — all with save/load support.
+  </Card>
+  <Card title="Config system" icon="floppy-disk">
+    Persist element state between sessions using `Flag` identifiers and the built-in config manager.
+  </Card>
+  <Card title="Key system" icon="key">
+    Gate your hub behind license keys or external API validation without extra dependencies.
+  </Card>
+  <Card title="Notifications & dialogs" icon="bell">
+    Toast notifications, modal dialogs, and popup overlays built in.
+  </Card>
+  <Card title="Localization" icon="language">
+    Ship your hub in multiple languages with WindUI's localization module.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Quick look
 
-## Need inspiration?
+```lua quickstart.lua
+local WindUI = loadstring(game:HttpGet(
+  "https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"
+))()
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+local Window = WindUI:CreateWindow({
+  Title = "My Hub",
+  Icon = "star",
+  Theme = "Dark",
+})
+
+local Tab = Window:Tab({ Title = "Main", Icon = "home" })
+
+Tab:Toggle({
+  Title = "Enable Feature",
+  Value = false,
+  Callback = function(state)
+    print("Feature:", state)
+  end,
+})
+```
+
+<Steps>
+  <Step title="Load WindUI">
+    Copy the `loadstring` loader and paste it at the top of your script.
+  </Step>
+  <Step title="Create a window">
+    Call `WindUI:CreateWindow()` with your hub's title, icon, and theme.
+  </Step>
+  <Step title="Add tabs and elements">
+    Use `Window:Tab()` to create tabs, then add UI elements like buttons, toggles, and sliders.
+  </Step>
+  <Step title="Save state with flags">
+    Add a `Flag` to any element and use the config manager to persist values between sessions.
+  </Step>
+</Steps>

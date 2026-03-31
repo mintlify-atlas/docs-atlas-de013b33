@@ -1,0 +1,77 @@
+---
+title: 'Keybind'
+description: 'An interactive element that lets users assign a keyboard key or mouse button.'
+icon: 'keyboard'
+---
+
+Add a keybind picker to a tab by calling `:Keybind({...})`. Clicking the element enters a listening mode — the next key or mouse button pressed becomes the new binding.
+
+When a bound key is pressed anywhere in the game (and no text box has focus), the `Callback` fires with the key name string.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed next to the key badge. Defaults to `"Keybind"` when omitted.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Value" type="string">
+  Default key name, e.g. `"G"`, `"F"`, `"MouseLeft"`, or `"MouseRight"`. Must match a valid `Enum.KeyCode` name or the special strings `"MouseLeft"` / `"MouseRight"`.
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Callback" type="function(keyName: string)">
+  Called each time the bound key is pressed. Receives the key name string (e.g. `"G"`).
+</ParamField>
+
+## Converting the key name to an EnumItem
+
+The callback delivers a plain string. Convert it to an `Enum.KeyCode` with:
+
+```lua
+Enum.KeyCode[keyName]
+```
+
+This is the pattern used to wire a keybind to `Window:SetToggleKey`:
+
+```lua
+Tab:Keybind({
+  Flag = "KeybindTest",
+  Title = "Keybind",
+  Desc = "Keybind to open ui",
+  Value = "G",
+  Callback = function(v)
+    Window:SetToggleKey(Enum.KeyCode[v])
+  end,
+})
+```
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="keybind:Set(value: string | EnumItem)">
+    Programmatically assigns a new key without user interaction. Accepts either a key name string or an `EnumItem`.
+
+    ```lua
+    keybind:Set("H")
+    -- or
+    keybind:Set(Enum.KeyCode.H)
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Notes
+
+<Note>
+  Clicking the element shows `"..."` for 0.2 seconds before listening begins. This prevents the click itself from being captured as the new binding.
+</Note>
+
+<Tip>
+  Mouse buttons are also bindable. The callback will receive `"MouseLeft"` or `"MouseRight"` for those cases.
+</Tip>

@@ -1,0 +1,133 @@
+---
+title: 'Button'
+description: 'A clickable element with optional icon, color, description, and locked state.'
+icon: 'cursor'
+---
+
+Add a button to a tab or group by calling `:Button({...})`. The returned object exposes a `:Highlight()` method you can call programmatically.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed on the button. Defaults to `"Button"` when omitted.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Lucide icon name shown alongside the title. Pass `""` to hide the icon entirely.
+</ParamField>
+
+<ParamField body="Color" type="Color3">
+  Background tint for the button element. When set, the icon color adapts automatically for contrast.
+</ParamField>
+
+<ParamField body="Justify" type='"Left" | "Center" | "Right"'>
+  Horizontal alignment of the content inside the button. Defaults to `"Between"` (title on the left, icon on the right).
+</ParamField>
+
+<ParamField body="IconAlign" type='"Left" | "Right"'>
+  Side the icon is placed on. Defaults to `"Right"`.
+</ParamField>
+
+<ParamField body="Locked" type="boolean">
+  When `true`, the button is overlaid with a lock indicator and the callback is suppressed.
+</ParamField>
+
+<ParamField body="LockedTitle" type="string">
+  Custom text shown on the lock overlay. Defaults to `"Locked"`.
+</ParamField>
+
+<ParamField body="Callback" type="function">
+  Called when the user clicks the button.
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="button:Highlight()">
+    Plays a brief sweep animation across the button outline. Useful as visual feedback after an action completes.
+
+    ```lua
+    local myButton
+    myButton = Tab:Button({
+      Title = "Highlight Button",
+      Icon = "mouse",
+      Callback = function()
+        myButton:Highlight()
+      end,
+    })
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Default button
+
+```lua
+Tab:Button({
+  Title = "Notify Button",
+  Callback = function()
+    WindUI:Notify({
+      Title = "Hello",
+      Content = "Welcome to the WindUI Example!",
+      Icon = "solar:bell-bold",
+      Duration = 5,
+    })
+  end,
+})
+```
+
+### Colored button
+
+```lua
+Tab:Button({
+  Title = "Blue Button",
+  Color = Color3.fromHex("#305dff"),
+  Icon = "",
+  Callback = function() end,
+})
+```
+
+### Button with description
+
+```lua
+Tab:Button({
+  Title = "Blue Button",
+  Desc = "With description",
+  Color = Color3.fromHex("#305dff"),
+  Icon = "",
+  Callback = function() end,
+})
+```
+
+### Button with Highlight callback
+
+```lua
+local HighlightButton
+HighlightButton = Tab:Button({
+  Title = "Highlight Button",
+  Icon = "mouse",
+  Callback = function()
+    print("clicked highlight")
+    HighlightButton:Highlight()
+  end,
+})
+```
+
+### Locked button
+
+```lua
+Tab:Button({
+  Title = "Button",
+  Locked = true,
+  LockedTitle = "This element is locked",
+})
+```
+
+<Tip>
+  Use `Color` together with `Justify = "Center"` and `Icon = ""` to create prominent full-width action buttons, as seen in the config panel's Save/Load pattern.
+</Tip>

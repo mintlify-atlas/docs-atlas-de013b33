@@ -1,0 +1,207 @@
+---
+title: Tab
+description: A navigable page in the window sidebar.
+---
+
+Tabs are the primary navigation unit in WindUI. Each tab renders a clickable entry in the sidebar and owns a scrollable content panel in the main area. Create a tab directly on the window or inside a [Section](/components/section).
+
+```lua
+local MyTab = Window:Tab({
+    Title = "Overview",
+    Icon  = "solar:home-2-bold",
+})
+
+-- or inside a section
+local ElementsSection = Window:Section({ Title = "Elements" })
+
+local OverviewTab = ElementsSection:Tab({
+    Title    = "Overview",
+    Icon     = "solar:home-2-bold",
+    IconColor = Color3.fromHex("#83889E"),
+    IconShape = "Square",
+    Border    = true,
+})
+```
+
+---
+
+## Config
+
+<ParamField path="Title" type="string" default="Tab">
+  Label shown on the sidebar entry.
+</ParamField>
+
+<ParamField path="Desc" type="string">
+  Tooltip text displayed when the user hovers over the tab entry for a short delay.
+</ParamField>
+
+<ParamField path="Icon" type="string">
+  Icon name or asset ID displayed on the sidebar entry.
+</ParamField>
+
+<ParamField path="IconColor" type="Color3">
+  Tints the icon and wraps it in a small colored background chip when set.
+</ParamField>
+
+<ParamField path="IconShape" type="string">
+  Shape of the icon chip when `IconColor` is provided. `"Square"` produces a squircle chip; omit for a round chip.
+</ParamField>
+
+<ParamField path="IconThemed" type="boolean">
+  When `true`, the icon color follows the active theme instead of `IconColor`.
+</ParamField>
+
+<ParamField path="Locked" type="boolean">
+  Prevents the tab from being selected. The entry renders at reduced opacity and ignores clicks.
+</ParamField>
+
+<ParamField path="ShowTabTitle" type="boolean">
+  When `true`, renders a large title heading at the top of the content panel.
+</ParamField>
+
+<ParamField path="TabTitleAlign" type='"Left" | "Center" | "Right"' default='"Left"'>
+  Horizontal alignment of the in-panel title heading. Only applies when `ShowTabTitle` is `true`.
+</ParamField>
+
+<ParamField path="CustomEmptyPage" type="table">
+  Overrides the placeholder shown when the tab content panel has no elements.
+
+  | Field      | Type   | Description                            |
+  |------------|--------|----------------------------------------|
+  | `Icon`     | string | Icon name for the empty state graphic. |
+  | `IconSize` | number | Size of the empty state icon.          |
+  | `Title`    | string | Heading text for the empty state.      |
+  | `Desc`     | string | Subtext for the empty state.           |
+</ParamField>
+
+<ParamField path="Border" type="boolean">
+  Renders a glass-sheen border on the selected tab entry.
+</ParamField>
+
+---
+
+## Elements
+
+All element methods are available directly on the Tab object. Each method accepts a config table and returns the created element.
+
+<CardGroup cols={2}>
+  <Card title="Tab:Button(Config)" icon="computer-mouse" href="/components/button">
+    A clickable button row.
+  </Card>
+  <Card title="Tab:Toggle(Config)" icon="toggle-on" href="/components/toggle">
+    An on/off switch or checkbox.
+  </Card>
+  <Card title="Tab:Slider(Config)" icon="sliders" href="/components/slider">
+    A draggable value slider.
+  </Card>
+  <Card title="Tab:Input(Config)" icon="keyboard" href="/components/input">
+    A single-line or textarea text input.
+  </Card>
+  <Card title="Tab:Dropdown(Config)" icon="chevron-down" href="/components/dropdown">
+    A dropdown menu with single or multi-select.
+  </Card>
+  <Card title="Tab:Colorpicker(Config)" icon="palette" href="/components/colorpicker">
+    An HSBA color picker.
+  </Card>
+  <Card title="Tab:Keybind(Config)" icon="keyboard" href="/components/keybind">
+    A key capture field.
+  </Card>
+  <Card title="Tab:Group(Config)" icon="table-columns" href="/components/group">
+    A horizontal row of elements.
+  </Card>
+  <Card title="Tab:Section(Config)" icon="layer-group" href="/components/section">
+    An inline content section with an optional collapsible body.
+  </Card>
+  <Card title="Tab:Notification(Config)" icon="bell" href="/components/notification">
+    Toast notifications triggered from any callback.
+  </Card>
+  <Card title="Tab:Dialog(Config)" icon="window-maximize" href="/components/dialog">
+    A modal dialog with configurable buttons.
+  </Card>
+  <Card title="Tab:Popup(Config)" icon="comment" href="/components/popup">
+    A floating popup overlay.
+  </Card>
+</CardGroup>
+
+---
+
+## Methods
+
+<ParamField path="Tab:Select()">
+  Programmatically selects this tab, switching the content panel into view.
+</ParamField>
+
+<ParamField path="Tab:LockAll()">
+  Calls `:Lock()` on every element that belongs to this tab.
+</ParamField>
+
+<ParamField path="Tab:UnlockAll()">
+  Calls `:Unlock()` on every element that belongs to this tab.
+</ParamField>
+
+<ParamField path="Tab:GetLocked()" type="table">
+  Returns a list of all locked elements belonging to this tab.
+</ParamField>
+
+<ParamField path="Tab:GetUnlocked()" type="table">
+  Returns a list of all unlocked elements belonging to this tab.
+</ParamField>
+
+<ParamField path="Tab:ScrollToTheElement(elemindex)">
+  Smoothly scrolls the content panel to bring the element at `elemindex` into view, then briefly highlights it.
+</ParamField>
+
+---
+
+## Example
+
+The example below reproduces several tabs from `main.client.lua`, showing standalone tabs, tabs inside a section, and the full icon chip syntax.
+
+```lua
+-- Standalone tab (no section)
+local AboutTab = Window:Tab({
+    Title     = "About WindUI",
+    Desc      = "Description Example",
+    Icon      = "solar:info-square-bold",
+    IconColor = Color3.fromHex("#83889E"),
+    IconShape = "Square",
+    Border    = true,
+})
+
+-- Section grouping
+local ElementsSection = Window:Section({ Title = "Elements" })
+
+local ToggleTab = ElementsSection:Tab({
+    Title     = "Toggle",
+    Icon      = "solar:check-square-bold",
+    IconColor = Color3.fromHex("#10C550"),
+    IconShape = "Square",
+    Border    = true,
+})
+
+local ButtonTab = ElementsSection:Tab({
+    Title     = "Button",
+    Icon      = "solar:cursor-square-bold",
+    IconColor = Color3.fromHex("#257AF7"),
+    IconShape = "Square",
+    Border    = true,
+})
+
+-- Adding elements to a tab
+ButtonTab:Button({
+    Title    = "Highlight Button",
+    Icon     = "mouse",
+    Callback = function()
+        print("clicked")
+    end,
+})
+
+ButtonTab:Space()
+
+ButtonTab:Button({
+    Title    = "Blue Button",
+    Color    = Color3.fromHex("#305dff"),
+    Icon     = "",
+    Callback = function() end,
+})
+```

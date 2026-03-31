@@ -1,0 +1,85 @@
+---
+title: 'Colorpicker'
+description: 'A color swatch element that opens a full HSV picker dialog with optional transparency control.'
+icon: 'palette'
+---
+
+Add a color picker to a tab by calling `:Colorpicker({...})`. Clicking the color swatch opens a dialog with a hue slider, saturation/brightness map, hex and RGB inputs, and an optional transparency slider.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed next to the color swatch. Defaults to `"Colorpicker"` when omitted.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Default" type="Color3">
+  Initial color shown in the swatch and pre-loaded into the picker dialog.
+</ParamField>
+
+<ParamField body="Transparency" type="number">
+  Initial transparency value in the range `0`–`1`. When provided, a transparency slider appears in the picker dialog. `0` is fully opaque, `1` is fully transparent.
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Locked" type="boolean">
+  When `true`, the swatch is non-interactive and overlaid with a lock indicator.
+</ParamField>
+
+<ParamField body="Callback" type="function(color: Color3)">
+  Called when the user clicks **Apply** in the picker dialog. Receives the selected `Color3`.
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="colorpicker:Update(color: Color3, transparency: number)">
+    Updates the swatch color and transparency programmatically without opening the dialog. This also updates the stored `Default` value.
+
+    ```lua
+    colorpicker:Update(Color3.fromRGB(255, 0, 128), 0)
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Basic colorpicker in a group
+
+```lua
+local Group = Tab:Group()
+
+Group:Colorpicker({
+  Title = "Colorpicker 3",
+  Default = Color3.fromHex("#30ff6a"),
+  Callback = function(color)
+    print(color)
+  end,
+})
+```
+
+### Colorpicker with description and transparency (config saving)
+
+```lua
+Tab:Colorpicker({
+  Flag = "ColorpickerTest",
+  Title = "Colorpicker",
+  Desc = "Colorpicker Description",
+  Default = Color3.fromRGB(0, 255, 0),
+  Transparency = 0,
+  Locked = false,
+  Callback = function(color)
+    print("Background color:", tostring(color))
+  end,
+})
+```
+
+<Note>
+  When `Transparency` is set, the callback still only receives the `Color3`. The transparency value is accessible via the element's internal state and updated by `:Update()`. Read `colorpicker.Transparency` directly if you need it after the dialog closes.
+</Note>

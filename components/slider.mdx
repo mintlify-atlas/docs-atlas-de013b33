@@ -1,0 +1,206 @@
+---
+title: 'Slider'
+description: 'A horizontal drag control for selecting a numeric value within a defined range.'
+icon: 'sliders'
+---
+
+Add a slider to a tab by calling `:Slider({...})`. The returned object lets you programmatically set its value and adjust its range.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed above or beside the slider track. Omit to show the slider without a title.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Value" type="{ Min: number, Max: number, Default: number }">
+  Table defining the slider range and starting position.
+
+  ```lua
+  Value = {
+    Min = 0,
+    Max = 200,
+    Default = 100,
+  }
+  ```
+</ParamField>
+
+<ParamField body="Step" type="number" default="1">
+  Increment between selectable values. Use a decimal like `0.1` for floating-point steps.
+</ParamField>
+
+<ParamField body="Width" type="number" default="130">
+  Pixel width of the slider track.
+</ParamField>
+
+<ParamField body="IsTooltip" type="boolean" default="false">
+  When `true`, a tooltip bubble showing the current value appears above the thumb while dragging.
+</ParamField>
+
+<ParamField body="IsTextbox" type="boolean" default="true">
+  When `true`, a small text box next to the track shows the current value and accepts direct input. Defaults to `false` when `Title` is `nil`.
+</ParamField>
+
+<ParamField body="Icons" type="{ From: string, To: string }">
+  Icon names placed on the left (`From`) and right (`To`) ends of the slider track.
+
+  ```lua
+  Icons = {
+    From = "sfsymbols:sunMinFill",
+    To   = "sfsymbols:sunMaxFill",
+  }
+  ```
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Locked" type="boolean">
+  When `true`, dragging is disabled and the element is overlaid with a lock indicator.
+</ParamField>
+
+<ParamField body="Callback" type="function(value: number)">
+  Called each time the value changes while dragging or when the user confirms a textbox entry. Receives the formatted number.
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="slider:Set(value: number)">
+    Moves the slider thumb to the given value, clamped to `[Min, Max]`.
+
+    ```lua
+    local mySlider = Tab:Slider({
+      Title = "Slider",
+      Step = 1,
+      Value = { Min = 0, Max = 100, Default = 50 },
+      Callback = function(v) print(v) end,
+    })
+
+    mySlider:Set(75)
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Slider with tooltip, no textbox
+
+```lua
+Tab:Slider({
+  Title = "Slider Example",
+  Desc = "Hahahahaha hello",
+  IsTooltip = true,
+  IsTextbox = false,
+  Width = 200,
+  Step = 1,
+  Value = {
+    Min = 0,
+    Max = 200,
+    Default = 100,
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```
+
+### Slider without description
+
+```lua
+Tab:Slider({
+  Title = "Slider Example",
+  Step = 1,
+  Width = 200,
+  Value = {
+    Min = 0,
+    Max = 200,
+    Default = 100,
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```
+
+### Slider without title (full-width track)
+
+Omitting `Title` expands the track to fill the full element width. `IsTextbox` defaults to `false` in this case.
+
+```lua
+Tab:Slider({
+  IsTooltip = true,
+  Step = 1,
+  Value = {
+    Min = 0,
+    Max = 200,
+    Default = 100,
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```
+
+### Slider with a single icon (From only)
+
+```lua
+Tab:Slider({
+  IsTooltip = true,
+  Step = 1,
+  Value = {
+    Min = 0,
+    Max = 200,
+    Default = 100,
+  },
+  Icons = {
+    From = "sfsymbols:sunMinFill",
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```
+
+### Slider with From and To icons
+
+```lua
+Tab:Slider({
+  IsTooltip = true,
+  Step = 1,
+  Value = {
+    Min = 0,
+    Max = 100,
+    Default = 50,
+  },
+  Icons = {
+    From = "sfsymbols:sunMinFill",
+    To   = "sfsymbols:sunMaxFill",
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```
+
+### Slider with Flag (config saving)
+
+```lua
+Tab:Slider({
+  Flag = "SliderTest",
+  Title = "Slider",
+  Step = 1,
+  Value = {
+    Min = 20,
+    Max = 120,
+    Default = 70,
+  },
+  Callback = function(value)
+    print(value)
+  end,
+})
+```

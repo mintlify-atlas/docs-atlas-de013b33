@@ -1,0 +1,155 @@
+---
+title: 'Dialog'
+description: 'A modal overlay attached to the window that blocks interaction until the user responds.'
+icon: 'message-square'
+---
+
+A dialog is a modal panel that appears centered over the window. While open, it captures all input — the user must interact with its buttons before they can use the rest of the UI again.
+
+Dialogs are created by calling `Window:Dialog(Config)`.
+
+## Basic usage
+
+```lua
+Window:Dialog({
+  Title = "Confirm Action",
+  Content = "Are you sure you want to proceed?",
+  Icon = "alert-triangle",
+  Buttons = {
+    {
+      Title = "Cancel",
+      Icon = "x",
+      Variant = "Secondary",
+      Callback = function() end,
+    },
+    {
+      Title = "Confirm",
+      Icon = "check",
+      Variant = "Primary",
+      Callback = function()
+        print("Confirmed!")
+      end,
+    },
+  },
+})
+```
+
+## Parameters
+
+<ParamField body="Title" type="string" default='"Dialog"'>
+  Heading text displayed at the top of the dialog.
+</ParamField>
+
+<ParamField body="Content" type="string">
+  Body text shown below the title. Supports RichText markup.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Icon name (e.g. `"alert-triangle"`) shown to the left of the title. Optional.
+</ParamField>
+
+<ParamField body="IconThemed" type="boolean">
+  When `true`, the icon tint follows the current theme's text color.
+</ParamField>
+
+<ParamField body="Width" type="number" default="320">
+  Width of the dialog panel in pixels. Clamped between `180` and `400`.
+</ParamField>
+
+<ParamField body="Buttons" type="table">
+  An ordered array of button configs. Buttons are laid out horizontally; if they overflow they stack vertically.
+
+  Each button supports:
+
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | `Title` | string | Button label |
+  | `Icon` | string | Optional icon name |
+  | `Variant` | string | Visual style: `"Primary"`, `"Secondary"`, or `"Tertiary"` |
+  | `Callback` | function | Called when the button is clicked |
+</ParamField>
+
+## Button variants
+
+<AccordionGroup>
+
+<Accordion title="Primary">
+  Use for the main, affirmative action (e.g. **Confirm**, **Save**, **Close Window**). Rendered with a filled, prominent background.
+
+  ```lua
+  { Title = "Close Window", Variant = "Primary", Callback = function() Window:Destroy() end }
+  ```
+</Accordion>
+
+<Accordion title="Secondary">
+  Use for the dismissive or neutral action (e.g. **Cancel**, **Go back**). Rendered with a subdued background.
+
+  ```lua
+  { Title = "Cancel", Variant = "Secondary", Callback = function() end }
+  ```
+</Accordion>
+
+<Accordion title="Tertiary">
+  Use for optional or low-emphasis actions. Rendered with minimal visual weight.
+
+  ```lua
+  { Title = "Learn more", Variant = "Tertiary", Callback = function() end }
+  ```
+</Accordion>
+
+</AccordionGroup>
+
+## How dialogs work
+
+<Steps>
+
+<Step title="Create the window">
+  A `Window` must exist before you call `:Dialog()`. The dialog is positioned and clipped inside the window's main frame.
+</Step>
+
+<Step title="Call Window:Dialog(Config)">
+  WindUI builds the dialog, attaches a dimmed full-screen overlay over the window, and calls `Dialog:Open()` automatically.
+</Step>
+
+<Step title="User clicks a button">
+  Each button's `Callback` fires when clicked. To close the dialog from inside a callback, the internal `Dialog:Close()` method is called automatically after the callback returns.
+</Step>
+
+</Steps>
+
+<Note>
+  WindUI itself uses `Window:Dialog()` for the built-in **Close Window** confirmation. You can see this pattern in practice by clicking the window's close button.
+</Note>
+
+## Close Window example (built-in pattern)
+
+```lua
+Window:Dialog({
+  Title = "Close Window",
+  Content = "Do you want to close this window? You will not be able to open it again.",
+  Buttons = {
+    {
+      Title = "Cancel",
+      Variant = "Secondary",
+      Callback = function() end,
+    },
+    {
+      Title = "Close Window",
+      Variant = "Primary",
+      Callback = function()
+        Window:Destroy()
+      end,
+    },
+  },
+})
+```
+
+## Return value
+
+`Window:Dialog()` returns the dialog object. You can call `Dialog:Close()` on it to dismiss the dialog programmatically without a button click.
+
+```lua
+local d = Window:Dialog({ Title = "Loading…", Buttons = {} })
+task.wait(2)
+d:Close()
+```

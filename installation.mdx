@@ -1,0 +1,55 @@
+---
+title: "Installation"
+description: "Load WindUI into your Roblox script"
+---
+
+<Warning>
+  WindUI is currently in **Beta**. Features and APIs may change between releases.
+</Warning>
+
+## Exploit environment (recommended)
+
+The fastest way to use WindUI is a single `loadstring` call at the top of your script. This fetches and executes the compiled bundle from GitHub directly.
+
+```lua
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+```
+
+After this line, `WindUI` is ready to use. No additional setup is required.
+
+## Roblox Studio
+
+If you are developing or testing in Roblox Studio, the `loadstring`/`HttpGet` approach is not available. Use the `require`-from-`ReplicatedStorage` workflow instead.
+
+<Steps>
+  <Step title="Clone or download the repository">
+    Clone [Footagesus/WindUI](https://github.com/Footagesus/WindUI) or download it as a ZIP and open the project in your editor.
+  </Step>
+  <Step title="Sync the source into ReplicatedStorage">
+    Place the `WindUI` module folder inside **ReplicatedStorage** so that `ReplicatedStorage:WaitForChild("WindUI")` resolves to the module root containing `Init`.
+  </Step>
+  <Step title="Require the module">
+    Use the following snippet in a `LocalScript`. This is the same pattern used in `main.client.lua` — it falls back to `ReplicatedStorage` automatically when running in Studio:
+
+    ```lua
+    local cloneref = (cloneref or clonereference or function(instance)
+        return instance
+    end)
+
+    local ReplicatedStorage = cloneref(game:GetService("ReplicatedStorage"))
+    local RunService = cloneref(game:GetService("RunService"))
+
+    local WindUI
+
+    if RunService:IsStudio() then
+        WindUI = require(ReplicatedStorage:WaitForChild("WindUI"):WaitForChild("Init"))
+    else
+        WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+    end
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+  The pattern above is taken directly from `main.client.lua` in the WindUI repository. It keeps a single script that works in both Studio and live exploit environments without changes.
+</Tip>

@@ -1,0 +1,163 @@
+---
+title: 'Toggle'
+description: 'A boolean on/off control rendered as a sliding toggle or a checkbox.'
+icon: 'toggle-on'
+---
+
+Add a toggle or checkbox to a tab by calling `:Toggle({...})`. The returned object lets you read and set the current value programmatically.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed next to the control. Defaults to `"Toggle"` when omitted.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Lucide icon name shown inside the toggle knob when the element is on.
+</ParamField>
+
+<ParamField body="Type" type='"Toggle" | "Checkbox"' default='"Toggle"'>
+  Visual style. `"Toggle"` renders a sliding pill. `"Checkbox"` renders a square checkbox with a checkmark icon.
+</ParamField>
+
+<ParamField body="Value" type="boolean" default="false">
+  Initial state of the control.
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Locked" type="boolean">
+  When `true`, the control is overlaid with a lock indicator and the callback is suppressed.
+</ParamField>
+
+<ParamField body="LockedTitle" type="string">
+  Custom text shown on the lock overlay. Defaults to `"Locked"`.
+</ParamField>
+
+<ParamField body="Callback" type="function(state: boolean)">
+  Called whenever the value changes. Receives the new boolean state.
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="toggle:Set(value: boolean)">
+    Programmatically sets the toggle state. The callback fires unless the element is locked.
+
+    ```lua
+    local myToggle = Tab:Toggle({
+      Title = "Toggle Panel Background",
+      Value = true,
+      Callback = function(state)
+        Window:SetPanelBackground(state)
+      end,
+    })
+
+    -- Turn off from another button
+    Tab:Button({
+      Title = "Disable",
+      Callback = function()
+        myToggle:Set(false)
+      end,
+    })
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Basic toggle
+
+```lua
+Tab:Toggle({
+  Title = "Toggle",
+  Callback = function(state)
+    print("Toggle state:", state)
+  end,
+})
+```
+
+### Toggle with description
+
+```lua
+Tab:Toggle({
+  Title = "Toggle",
+  Desc = "Toggle example",
+  Callback = function(state)
+    print("Toggle state:", state)
+  end,
+})
+```
+
+### Checkbox type
+
+```lua
+Tab:Toggle({
+  Title = "Checkbox",
+  Type = "Checkbox",
+  Callback = function(state)
+    print("Checkbox state:", state)
+  end,
+})
+```
+
+### Checkbox with description
+
+```lua
+Tab:Toggle({
+  Title = "Checkbox",
+  Desc = "Checkbox example",
+  Type = "Checkbox",
+  Callback = function(state)
+    print("Checkbox state:", state)
+  end,
+})
+```
+
+### Locked toggle
+
+```lua
+Tab:Toggle({
+  Title = "Toggle",
+  Locked = true,
+  LockedTitle = "This element is locked",
+})
+```
+
+### Group with toggles
+
+Toggles placed in a group render flush against each other with shared rounding.
+
+```lua
+local Group = Tab:Group()
+
+Group:Toggle({
+  Title = "Toggle 1",
+  Callback = function(v) print("Toggle 1:", v) end,
+})
+Group:Space()
+Group:Toggle({
+  Title = "Toggle 2",
+  Callback = function(v) print("Toggle 2:", v) end,
+})
+```
+
+### Toggle with Flag (config saving)
+
+```lua
+Tab:Toggle({
+  Flag = "ToggleTest",
+  Title = "Toggle",
+  Desc = "Toggle Description",
+  Value = false,
+  Callback = function(state)
+    print("Toggle Activated:", tostring(state))
+  end,
+})
+```

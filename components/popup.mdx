@@ -1,0 +1,132 @@
+---
+title: 'Popup'
+description: 'A floating overlay panel that appears on top of the UI without blocking the window.'
+icon: 'layout'
+---
+
+A popup is a self-contained floating panel that opens immediately and sits above the rest of the UI. Unlike a [dialog](/components/dialog), it is not anchored to the window and does not dim or block interaction with content behind it.
+
+Popups are created by calling `WindUI:Popup(Config)`.
+
+## Basic usage
+
+```lua
+WindUI:Popup({
+  Title = "Welcome to the WindUI!",
+  Icon = "bird",
+  Content = "Hello!",
+  Buttons = {
+    {
+      Title = "Hahaha",
+      Icon = "bird",
+      Variant = "Tertiary",
+    },
+  },
+})
+```
+
+## Parameters
+
+<ParamField body="Title" type="string" default='"Dialog"'>
+  Heading text displayed at the top of the popup.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Icon name shown to the left of the title. The icon is always rendered in the current theme's popup icon color.
+</ParamField>
+
+<ParamField body="IconThemed" type="boolean">
+  When `true`, the icon tint follows the current theme's text color instead of the popup icon color.
+</ParamField>
+
+<ParamField body="Content" type="string">
+  Body text shown below the title. Supports RichText markup.
+</ParamField>
+
+<ParamField body="Buttons" type="table">
+  An ordered array of button configs rendered in the bottom-right corner of the popup.
+
+  Each button supports:
+
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | `Title` | string | Button label |
+  | `Icon` | string | Optional icon name |
+  | `Variant` | string | `"Primary"`, `"Secondary"`, or `"Tertiary"` |
+  | `Callback` | function | Called when the button is clicked |
+</ParamField>
+
+<ParamField body="Thumbnail" type="table">
+  An optional image panel rendered on the left side of the popup. Supports the following fields:
+
+  | Field | Type | Description |
+  |-------|------|-------------|
+  | `Image` | string | `rbxassetid://` URL for the thumbnail image |
+  | `Title` | string | Optional label overlaid on the thumbnail |
+
+  When `Thumbnail.Image` is provided the popup width expands to accommodate the image.
+</ParamField>
+
+## Popup vs Dialog
+
+| | Popup | Dialog |
+|---|---|---|
+| Blocks window input | No | Yes |
+| Attached to window | No | Yes |
+| Positioned | Center of screen | Center of window |
+| Use case | Announcements, welcome screens | Confirmations, destructive actions |
+
+<Tip>
+  Use a popup when you want to greet or inform the user without interrupting their ability to interact with the window. Use a [dialog](/components/dialog) when you need a hard confirmation before an action proceeds.
+</Tip>
+
+## Multiple buttons example
+
+```lua
+WindUI:Popup({
+  Title = "Welcome to the WindUI!",
+  Icon = "bird",
+  Content = "Hello!",
+  Buttons = {
+    {
+      Title = "Hahaha",
+      Icon = "bird",
+      Variant = "Tertiary",
+    },
+    {
+      Title = "Hahaha",
+      Icon = "bird",
+      Variant = "Tertiary",
+    },
+    {
+      Title = "Hahaha",
+      Icon = "bird",
+      Variant = "Tertiary",
+    },
+  },
+})
+```
+
+## Triggering a popup from a function
+
+Wrap `WindUI:Popup()` in a function to call it at the right time — for example, after the window has been created:
+
+```lua
+local function createPopup()
+  return WindUI:Popup({
+    Title = "Welcome to the WindUI!",
+    Icon = "bird",
+    Content = "Hello!",
+    Buttons = {
+      {
+        Title = "Hahaha",
+        Icon = "bird",
+        Variant = "Tertiary",
+      },
+    },
+  })
+end
+
+-- Call after window creation
+createPopup()
+```

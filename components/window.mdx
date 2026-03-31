@@ -1,0 +1,327 @@
+---
+title: Window
+description: The top-level container for a WindUI interface.
+---
+
+The Window is the root component of every WindUI interface. It renders a floating, draggable panel that contains a **topbar**, a **sidebar** with navigation tabs and sections, and a **main content area** where tab content is displayed.
+
+Create a window by calling `WindUI:CreateWindow(Config)`.
+
+```lua
+local Window = WindUI:CreateWindow({
+    Title = ".ftgs hub  |  WindUI Example",
+    Folder = "ftgshub",
+    Icon = "solar:folder-2-bold-duotone",
+    NewElements = true,
+    HideSearchBar = false,
+    OpenButton = {
+        Title = "Open .ftgs hub UI",
+        CornerRadius = UDim.new(1, 0),
+        StrokeThickness = 3,
+        Enabled = true,
+        Draggable = true,
+        OnlyMobile = false,
+        Scale = 0.5,
+        Color = ColorSequence.new(
+            Color3.fromHex("#30FF6A"),
+            Color3.fromHex("#e7ff2f")
+        ),
+    },
+    Topbar = {
+        Height = 44,
+        ButtonsType = "Mac", -- "Default" or "Mac"
+    },
+})
+
+Window:Tag({
+    Title = "v" .. WindUI.Version,
+    Icon = "github",
+    Color = Color3.fromHex("#1c1c1c"),
+    Border = true,
+})
+```
+
+---
+
+## Config
+
+<ParamField path="Title" type="string" default="UI Library">
+  Text displayed in the topbar title area.
+</ParamField>
+
+<ParamField path="Author" type="string">
+  Secondary text rendered beneath the title in the topbar.
+</ParamField>
+
+<ParamField path="Icon" type="string">
+  Icon shown in the topbar next to the title. Accepts an icon name or asset ID.
+</ParamField>
+
+<ParamField path="IconSize" type="number" default="22">
+  Size of the topbar icon in pixels.
+</ParamField>
+
+<ParamField path="IconThemed" type="boolean">
+  When `true`, the icon color follows the active theme color.
+</ParamField>
+
+<ParamField path="IconRadius" type="number" default="0">
+  Corner radius applied to the topbar icon.
+</ParamField>
+
+<ParamField path="Folder" type="string">
+  Folder name used to persist config files. Enables the config system when set.
+</ParamField>
+
+<ParamField path="Size" type="UDim2">
+  Initial window size. Clamped between `MinSize` and `MaxSize`.
+</ParamField>
+
+<ParamField path="MinSize" type="Vector2" default="Vector2.new(560, 350)">
+  Minimum allowed window size.
+</ParamField>
+
+<ParamField path="MaxSize" type="Vector2" default="Vector2.new(850, 560)">
+  Maximum allowed window size.
+</ParamField>
+
+<ParamField path="Resizable" type="boolean" default="true">
+  Whether the user can drag the resize handle in the bottom-right corner.
+</ParamField>
+
+<ParamField path="ToggleKey" type="Enum.KeyCode">
+  Keyboard key that toggles the window open or closed.
+</ParamField>
+
+<ParamField path="Topbar" type="table" default='{ Height = 52, ButtonsType = "Default" }'>
+  Topbar configuration. `Height` sets the bar height in pixels. `ButtonsType` accepts `"Default"` (icon buttons on the right) or `"Mac"` (traffic-light style buttons on the left).
+</ParamField>
+
+<ParamField path="OpenButton" type="table">
+  Configuration for the floating open button shown when the window is closed. Accepts `Title`, `CornerRadius`, `StrokeThickness`, `Enabled`, `Draggable`, `OnlyMobile`, `Scale`, and `Color`.
+</ParamField>
+
+<ParamField path="Background" type="string | table">
+  Window background. Accepts an rbxassetid string, an HTTPS image URL, a `video:<url>` string, or a `UIGradient`-compatible table.
+</ParamField>
+
+<ParamField path="BackgroundImageTransparency" type="number" default="0">
+  Transparency of the background image or video layer.
+</ParamField>
+
+<ParamField path="ShadowTransparency" type="number" default="0.6">
+  Transparency of the drop shadow rendered beneath the window.
+</ParamField>
+
+<ParamField path="Transparent" type="boolean" default="false">
+  Enables a translucent window background.
+</ParamField>
+
+<ParamField path="Acrylic" type="boolean" default="false">
+  Enables the acrylic (frosted glass) background effect.
+</ParamField>
+
+<ParamField path="Radius" type="number" default="16">
+  Corner radius of the outer window frame.
+</ParamField>
+
+<ParamField path="ElementsRadius" type="number">
+  Overrides the default corner radius used for all elements inside the window.
+</ParamField>
+
+<ParamField path="SideBarWidth" type="number" default="200">
+  Width of the left sidebar in pixels.
+</ParamField>
+
+<ParamField path="HideSearchBar" type="boolean" default="true">
+  When `true` (the default), the search bar at the bottom of the sidebar is hidden. Set to `false` explicitly to show the search bar.
+</ParamField>
+
+<ParamField path="ScrollBarEnabled" type="boolean" default="false">
+  Displays a custom scrollbar in the sidebar and tab content area.
+</ParamField>
+
+<ParamField path="NewElements" type="boolean" default="false">
+  Enables the updated element style with pill-shaped corners and tighter spacing.
+</ParamField>
+
+<ParamField path="HidePanelBackground" type="boolean" default="false">
+  Hides the rounded background panel behind the main content area.
+</ParamField>
+
+<ParamField path="AutoScale" type="boolean" default="true">
+  Automatically scales the window down on smaller viewports to keep it fully visible.
+</ParamField>
+
+<ParamField path="IgnoreAlerts" type="boolean" default="false">
+  When `true`, clicking the close button immediately destroys the window instead of showing a confirmation dialog.
+</ParamField>
+
+<ParamField path="User" type="table">
+  Renders a user profile card at the bottom of the sidebar. Accepts `Enabled`, `Anonymous`, and `Callback`.
+</ParamField>
+
+<ParamField path="TopBarButtonIconSize" type="number">
+  Overrides the default icon size for topbar buttons. Defaults to `11` for Mac style and `16` for Default style.
+</ParamField>
+
+---
+
+## Methods
+
+### Navigation
+
+<ParamField path="Window:Tab(Config)" type="Tab">
+  Creates a tab directly in the sidebar (not inside a section). Returns a [Tab](/components/tab) object.
+</ParamField>
+
+<ParamField path="Window:Section(SectionConfig)" type="Section">
+  Creates a collapsible section header in the sidebar that can contain tabs. Returns a [Section](/components/section) object.
+</ParamField>
+
+<ParamField path="Window:SelectTab(tabObject)">
+  Programmatically selects a tab by passing the Tab object returned from `Window:Tab()` or `Section:Tab()`.
+</ParamField>
+
+<ParamField path="Window:Divider()">
+  Inserts a thin horizontal divider line into the sidebar between tab entries.
+</ParamField>
+
+### Topbar
+
+<ParamField path="Window:Tag(Config)" type="Tag">
+  Adds a badge to the topbar center area.
+
+  ```lua
+  Window:Tag({
+      Title = "v2.0",
+      Icon  = "github",
+      Color = Color3.fromHex("#1c1c1c"),
+      Border = true,
+  })
+  ```
+
+  | Field    | Type    | Description                              |
+  |----------|---------|------------------------------------------|
+  | `Title`  | string  | Text shown inside the badge.             |
+  | `Icon`   | string  | Optional icon name shown before the text.|
+  | `Color`  | Color3  | Background fill color of the badge.      |
+  | `Border` | boolean | Adds a glass-sheen border overlay.       |
+</ParamField>
+
+<ParamField path="Window.Topbar:Button(Config)" type="Instance">
+  Adds a custom icon button to the topbar right side (or left on Mac style).
+
+  | Field         | Type      | Description                              |
+  |---------------|-----------|------------------------------------------|
+  | `Name`        | string    | Internal identifier.                     |
+  | `Icon`        | string    | Icon name or asset ID.                   |
+  | `Callback`    | function  | Called when the button is clicked.       |
+  | `LayoutOrder` | number    | Controls the button's order.             |
+  | `IconThemed`  | boolean   | Use theme color for the icon.            |
+  | `Color`       | Color3    | Background color (Mac style only).       |
+  | `IconSize`    | number    | Overrides the icon size in pixels.       |
+</ParamField>
+
+### Visibility
+
+<ParamField path="Window:Open()">
+  Opens the window with an animated expand transition. Fires the `OnOpen` callback.
+</ParamField>
+
+<ParamField path="Window:Close()">
+  Closes the window with an animated collapse transition. Fires the `OnClose` callback. Returns a `Close` object with a `:Destroy()` method.
+</ParamField>
+
+<ParamField path="Window:Toggle()">
+  Opens the window if it is closed, or closes it if it is open.
+</ParamField>
+
+<ParamField path="Window:Destroy()">
+  Closes and destroys the window, removing all GUI instances and disconnecting all signals.
+</ParamField>
+
+### Appearance
+
+<ParamField path="Window:SetTitle(text)">
+  Updates the title text displayed in the topbar.
+</ParamField>
+
+<ParamField path="Window:SetAuthor(text)">
+  Updates or creates the author subtitle beneath the title in the topbar.
+</ParamField>
+
+<ParamField path="Window:SetUIScale(number)">
+  Sets the `UIScale` for the entire window. Animates to the new scale. Returns the Window.
+</ParamField>
+
+<ParamField path="Window:SetPanelBackground(boolean)">
+  Shows or hides the rounded background panel behind the main content area.
+</ParamField>
+
+<ParamField path="Window:SetSize(UDim2)">
+  Animates the window to a new size.
+</ParamField>
+
+<ParamField path="Window:SetBackgroundImage(id)">
+  Swaps the window background image to a new asset ID.
+</ParamField>
+
+<ParamField path="Window:SetBackgroundImageTransparency(number)">
+  Sets the transparency of the background image.
+</ParamField>
+
+<ParamField path="Window:SetToTheCenter()">
+  Animates the window position back to the center of the screen.
+</ParamField>
+
+### Interaction
+
+<ParamField path="Window:SetToggleKey(Enum.KeyCode)">
+  Sets the keyboard key used to toggle the window open or closed.
+</ParamField>
+
+<ParamField path="Window:LockAll()">
+  Calls `:Lock()` on every element registered in the window.
+</ParamField>
+
+<ParamField path="Window:UnlockAll()">
+  Calls `:Unlock()` on every element registered in the window.
+</ParamField>
+
+<ParamField path="Window:Dialog(Config)">
+  Opens a modal dialog over the window.
+
+  | Field     | Type     | Description                                    |
+  |-----------|----------|------------------------------------------------|
+  | `Title`   | string   | Dialog heading text.                           |
+  | `Content` | string   | Body text (supports RichText).                 |
+  | `Icon`    | string   | Optional icon shown beside the title.          |
+  | `Width`   | number   | Dialog width in pixels. Defaults to `320`.     |
+  | `Buttons` | table    | Array of `{ Title, Icon, Callback, Variant }`. |
+
+  ```lua
+  Window:Dialog({
+      Title = "Close Window",
+      Content = "Do you want to close this window?",
+      Buttons = {
+          { Title = "Cancel",       Variant = "Secondary", Callback = function() end },
+          { Title = "Close Window", Variant = "Primary",   Callback = function() Window:Destroy() end },
+      },
+  })
+  ```
+</ParamField>
+
+### Callbacks
+
+<ParamField path="Window:OnOpen(func)">
+  Registers a function to call whenever the window opens.
+</ParamField>
+
+<ParamField path="Window:OnClose(func)">
+  Registers a function to call whenever the window closes.
+</ParamField>
+
+<ParamField path="Window:OnDestroy(func)">
+  Registers a function to call when the window is destroyed.
+</ParamField>

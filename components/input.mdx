@@ -1,0 +1,158 @@
+---
+title: 'Input'
+description: 'A single-line text field or multi-line textarea for freeform text entry.'
+icon: 'keyboard'
+---
+
+Add a text input to a tab by calling `:Input({...})`. The returned object lets you set its value programmatically.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed above the input field.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Icon" type="string">
+  Lucide icon shown in the element row (not inside the text field itself).
+</ParamField>
+
+<ParamField body="InputIcon" type="string">
+  Lucide icon rendered inside the left edge of the text field.
+</ParamField>
+
+<ParamField body="Type" type='"Input" | "Textarea"' default='"Input"'>
+  `"Input"` renders a single-line field. `"Textarea"` renders a taller multi-line box.
+</ParamField>
+
+<ParamField body="Value" type="string">
+  Default text pre-filled in the field.
+</ParamField>
+
+<ParamField body="Placeholder" type="string">
+  Hint text shown when the field is empty.
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Locked" type="boolean">
+  When `true`, the field is disabled and overlaid with a lock indicator.
+</ParamField>
+
+<ParamField body="LockedTitle" type="string">
+  Custom text shown on the lock overlay. Defaults to `"Locked"`.
+</ParamField>
+
+<ParamField body="ClearTextOnFocus" type="boolean" default="false">
+  When `true`, the text field is cleared when the user clicks on it to begin editing.
+</ParamField>
+
+<ParamField body="Callback" type="function(text: string)">
+  Called when the user finishes editing (focus lost). Receives the current text string.
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="input:Set(value: string)">
+    Sets the text field content programmatically.
+
+    ```lua
+    local nameInput = Tab:Input({
+      Title = "Config Name",
+      Icon = "file-cog",
+      Callback = function(value)
+        print("Name:", value)
+      end,
+    })
+
+    -- Fill from a dropdown selection
+    nameInput:Set("default")
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Basic input with icon
+
+```lua
+Tab:Input({
+  Title = "Input",
+  Icon = "mouse",
+})
+```
+
+### Textarea with icon
+
+```lua
+Tab:Input({
+  Title = "Input Textarea",
+  Type = "Textarea",
+  Icon = "mouse",
+})
+```
+
+### Textarea without icon
+
+```lua
+Tab:Input({
+  Title = "Input Textarea",
+  Type = "Textarea",
+})
+```
+
+### Input with description
+
+```lua
+Tab:Input({
+  Title = "Input",
+  Desc = "Input example",
+})
+```
+
+### Textarea with description
+
+```lua
+Tab:Input({
+  Title = "Input Textarea",
+  Desc = "Input example",
+  Type = "Textarea",
+})
+```
+
+### Locked input
+
+```lua
+Tab:Input({
+  Title = "Input",
+  Locked = true,
+  LockedTitle = "This element is locked",
+})
+```
+
+### Input with Flag (config saving)
+
+```lua
+Tab:Input({
+  Flag = "InputTest",
+  Title = "Input",
+  Desc = "Input Description",
+  Value = "Default value",
+  InputIcon = "bird",
+  Type = "Input",
+  Placeholder = "Enter text...",
+  Callback = function(input)
+    print("Text entered:", input)
+  end,
+})
+```
+
+<Note>
+  The callback fires on `FocusLost`, not on every keystroke. If you need live updates, consider using the `Flag` system and reading the config value when needed.
+</Note>

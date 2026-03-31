@@ -1,0 +1,231 @@
+---
+title: 'Dropdown'
+description: 'A pop-out menu for selecting one or multiple values from a list.'
+icon: 'chevron-down'
+---
+
+Add a dropdown to a tab by calling `:Dropdown({...})`. The returned object lets you select values and refresh the list programmatically.
+
+## Parameters
+
+<ParamField body="Title" type="string">
+  Label displayed on the dropdown trigger row.
+</ParamField>
+
+<ParamField body="Desc" type="string">
+  Secondary line of text rendered beneath the title.
+</ParamField>
+
+<ParamField body="Values" type="table">
+  The list of options to display. Accepts three formats:
+
+  **Simple strings**
+  ```lua
+  Values = { "Option A", "Option B", "Option C" }
+  ```
+
+  **Object entries** — each entry is a table with `Title`, and optionally `Desc`, `Icon`, `Callback`, and `Locked`.
+  ```lua
+  Values = {
+    { Title = "New file",  Desc = "Create a new file",  Icon = "file-plus",  Callback = function() end },
+    { Title = "Copy link", Desc = "Copy the file link", Icon = "copy",       Callback = function() end },
+  }
+  ```
+
+  **Divider** — inserts a visual separator between entries.
+  ```lua
+  { Type = "Divider" }
+  ```
+</ParamField>
+
+<ParamField body="Value" type="string | number | table">
+  The default selected value. Use the item string for simple lists, the item's `Title` string for object lists, or an index number. Pass a table to pre-select multiple items when `Multi = true`.
+</ParamField>
+
+<ParamField body="Multi" type="boolean" default="false">
+  When `true`, multiple items can be selected simultaneously. The callback receives a table of selected values.
+</ParamField>
+
+<ParamField body="AllowNone" type="boolean" default="false">
+  When `true`, the user can deselect all items. Only relevant when `Multi = true`.
+</ParamField>
+
+<ParamField body="Flag" type="string">
+  Identifier used by the config system to save and restore this element's value between sessions.
+</ParamField>
+
+<ParamField body="Callback" type="function(value)">
+  Called when the selection changes. For simple string lists, receives the selected string. For object lists, receives the selected object (or a table of objects when `Multi = true`).
+</ParamField>
+
+## Methods
+
+<AccordionGroup>
+  <Accordion title="dropdown:Select(values: table)">
+    Programmatically sets the current selection. Pass a table of values matching the format in `Values`.
+
+    ```lua
+    dropdownA:Select({ "All" })
+    ```
+  </Accordion>
+  <Accordion title="dropdown:Refresh(newValues: table)">
+    Replaces the entire options list and re-renders the menu. The current selection is cleared.
+
+    ```lua
+    dropdownA:Refresh(LargeListA)
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Examples
+
+### Simple string list
+
+```lua
+Tab:Dropdown({
+  Title = "No Multi Dropdown",
+  Values = {
+    "Привет",
+    "Hello",
+    "Сәлем",
+    "Bonjour",
+  },
+  Value = 1,
+  Callback = function(selectedValue)
+    print("Selected:", selectedValue)
+  end,
+})
+```
+
+### Multi-select with AllowNone
+
+```lua
+Tab:Dropdown({
+  Title = "Multi Dropdown",
+  Values = {
+    "Привет",
+    "Hello",
+    "Сәлем",
+    "Bonjour",
+  },
+  Value = nil,
+  AllowNone = true,
+  Multi = true,
+  Callback = function(selectedValue)
+    print("Selected:", selectedValue)
+  end,
+})
+```
+
+### Advanced object values with icons and descriptions
+
+Each entry is an object with its own `Callback`. This is useful for context-menu–style dropdowns where each item performs a distinct action.
+
+```lua
+Tab:Dropdown({
+  Title = "Advanced Dropdown (example)",
+  Values = {
+    {
+      Title = "New file",
+      Desc = "Create a new file",
+      Icon = "file-plus",
+      Callback = function()
+        print("Clicked 'New File'")
+      end,
+    },
+    {
+      Title = "Copy link",
+      Desc = "Copy the file link",
+      Icon = "copy",
+      Callback = function()
+        print("Clicked 'Copy link'")
+      end,
+    },
+    {
+      Title = "Edit file",
+      Desc = "Allows you to edit the file",
+      Icon = "file-pen",
+      Callback = function()
+        print("Clicked 'Edit file'")
+      end,
+    },
+    {
+      Type = "Divider",
+    },
+    {
+      Title = "Delete file",
+      Desc = "Permanently delete the file",
+      Icon = "trash",
+      Callback = function()
+        print("Clicked 'Delete file'")
+      end,
+    },
+  },
+})
+```
+
+### Locked items in an object list
+
+Set `Locked = true` on individual entries to make them non-selectable.
+
+```lua
+Tab:Dropdown({
+  Flag = "DropdownTest2",
+  Title = "Advanced Dropdown 2",
+  Values = {
+    { Title = "Category A", Icon = "bird" },
+    { Title = "Category B", Icon = "house" },
+    { Title = "Category C", Icon = "droplet", Locked = true },
+  },
+  Value = "Category A",
+  Multi = true,
+  Callback = function(options)
+    local titles = {}
+    for _, v in ipairs(options) do
+      table.insert(titles, v.Title)
+    end
+    print("Selected:", table.concat(titles, ", "))
+  end,
+})
+```
+
+### Dynamic list with Refresh
+
+Use `:Refresh()` to swap out the options list at runtime, and `:Select()` to reset the selection.
+
+```lua
+local dropdownA
+
+local LargeListA = { "All", "Item A2", "Item A3" --[[ ... ]] }
+local LargeListB = { "Data B1", "Data B2", "Data B3" }
+
+Tab:Dropdown({
+  Title = "Main Category",
+  Values = { "All", "Other Option" },
+  Value = "All",
+  Callback = function(option)
+    if dropdownA then
+      task.spawn(function()
+        if option == "All" then
+          dropdownA:Refresh(LargeListA)
+        else
+          dropdownA:Refresh(LargeListB)
+        end
+        dropdownA:Select({ "All" })
+      end)
+    end
+  end,
+})
+
+dropdownA = Tab:Dropdown({
+  Title = "Target",
+  Values = LargeListA,
+  Multi = true,
+  Value = { "All" },
+  Callback = function(option) end,
+})
+```
+
+<Note>
+  Call `:Refresh()` and `:Select()` inside `task.spawn` when triggering them from another dropdown's callback. This avoids re-entrancy issues with the menu rendering.
+</Note>
